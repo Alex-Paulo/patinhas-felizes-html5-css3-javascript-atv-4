@@ -32,7 +32,7 @@ Para executar este projeto, é necessário um servidor local para que a API `fet
 
 1.  Clone o repositório:
     ```bash
-    git clone [https://github.com/](https://github.com/Alex-Paulo/patinhas-felizes-html5-css3-javascript-atv-4.git)
+    git clone (https://github.com/Alex-Paulo/patinhas-felizes-html5-css3-javascript-atv-4.git)
     ```
 2.  Abra a pasta do projeto no **Visual Studio Code**.
 3.  Instale a extensão **Live Server** (de Ritwick Dey).
