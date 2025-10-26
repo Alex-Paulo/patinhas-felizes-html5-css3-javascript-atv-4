@@ -1,0 +1,267 @@
+:root {
+  /* Modo Claro (Padrão) */
+  --cor-fundo: #fffaf7;
+  --cor-texto: #333;
+  --cor-primaria: #ff914d;
+  --cor-secundaria: #ffd6a5;
+  --cor-fundo-card: #fff;
+  --cor-texto-invertido: #fff;
+  --cor-borda: #ccc;
+  --cor-sombra: rgba(0,0,0,0.1);
+  
+}
+
+body.dark-mode {
+  /* Modo Escuro / Alto Contraste */
+  --cor-fundo: #121212;
+  --cor-texto: #e0e0e0;
+  --cor-primaria: #ffab7a;
+  --cor-secundaria: #55422f;
+  --cor-fundo-card: #1e1e1e;
+  --cor-texto-invertido: #fff;
+  --cor-borda: #555;
+  --cor-sombra: rgba(255,255,255,0.1);
+  
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: var(--cor-primaria);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('../imagens/animais-felizes.jpg');
+    background-size: cover;     
+  background-position: center;
+  color: var(--cor-texto-invertido); 
+  padding: 40px 20px;
+  text-align: center;
+
+}
+
+nav {
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  margin: 0 15px;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffffff; 
+  opacity: 0.8;
+}
+
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: var(--cor-fundo-card);
+  border-radius: 15px;
+  box-shadow: 0 4px 10px var(--cor-sombra);
+}
+
+img {
+  max-width: 50%;
+  height: auto;
+  display: block;
+  margin: 12px auto; /* centraliza a imagem */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px var(--cor-sombra); /* Sombra para profundidade */
+  transition: all 0.3s ease-in-out; /* Animação suave para tudo */
+}
+
+img:hover {
+  transform: scale(1.03); /* Aumenta levemente a imagem */
+  box-shadow: 0 8px 25px var(--cor-sombra); /* Aumenta a sombra para dar efeito de "levantar" */
+}
+
+footer {
+  text-align: center;
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-invertido);
+  padding: 10px;
+  margin-top: 40px;
+}
+
+/* Centralizar títulos */
+h1, h2, h3 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--cor-borda);
+}
+
+/* Layout para campos do formulário: grid responsivo */
+.fieldset-grid {
+  border: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+
+.fieldset-grid legend {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.fieldset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  align-items: start;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full {
+  grid-column: 1 / -1; /* ocupa toda a largura */
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Responsivo: uma coluna em telas pequenas */
+@media (max-width: 700px) {
+  .fieldset-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+button {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-invertido);
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--cor-secundaria);
+}
+
+/* Melhora o foco para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 1. Estilos para o botão hambúrguer */
+#hamburger-btn {
+  display: none; /* Escondido por padrão (em telas grandes) */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001; /* Garante que fique acima de outros elementos */
+}
+
+#hamburger-btn .line {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  margin: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* 2. Media Query: Regras para telas pequenas (ex: 768px ou menos) */
+@media (max-width: 768px) {
+  /* Mostra o botão hambúrguer */
+  #hamburger-btn {
+    display: block;
+    position: absolute; /* Posiciona em relação ao header */
+    top: 20px;
+    right: 20px;
+    
+  }
+  
+  #main-nav a {
+    color: var(--cor-texto);
+  }
+
+  #main-nav a:hover {
+    color: var(--cor-primaria);
+    opacity: 1; /* Garante que não fique transparente */
+  }
+
+  /* Esconde o menu de navegação normal e o prepara para aparecer */
+  #main-nav {
+    position: fixed; /* Fica fixo na tela ao rolar */
+    top: 0;
+    left: 0;
+    width: 80%; /* Ocupa 80% da largura da tela */
+    height: 100vh; /* Ocupa 100% da altura da tela */
+    background-color: var(--cor-fundo-card);
+    flex-direction: column; /* Empilha os links verticalmente */
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    transform: translateX(-100%); /* Começa escondido fora da tela à esquerda */
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+  }
+  
+  /* Classe que o JS vai adicionar para mostrar o menu */
+  #main-nav.active {
+    transform: translateX(0); /* Move o menu para dentro da tela */
+  }
+
+  /* Animação do "X" quando o menu está ativo */
+  #hamburger-btn.active .line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  #hamburger-btn.active .line:nth-child(2) {
+    opacity: 0;
+  }
+  #hamburger-btn.active .line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/*
+  Define o estado inicial dos elementos que queremos animar.
+  Eles começam invisíveis (opacity: 0) e um pouco para baixo (translateY).
+*/
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/*
+  Esta classe será adicionada pelo JavaScript quando o elemento
+  estiver visível na tela, revertendo para o estado normal.
+*/
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
